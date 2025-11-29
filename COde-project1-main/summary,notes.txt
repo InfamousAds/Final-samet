@@ -1,0 +1,69 @@
+BACK-END CODE EXPLANATION
+
+
+ The back-end code consists of PHP files that handle server-side processing. The authentication system in includes/auth.php manages user accounts through several key functions.
+
+ The loginUser() function validates username and password input, queries the database for the user record, and uses password_verify() to check the hashed password against the stored value. Successful authentication creates a session storing the user ID and username.
+
+ The registerUser() function validates input fields, checks for existing usernames or emails, hashes the password using password_hash(), and inserts the new user record into the database.
+
+ Session management functions include isLoggedIn() which checks for the presence of a user_id in the session, getCurrentUserId() which returns the current user's ID, and logoutUser() which destroys the session.
+
+ The scholarship utilities in includes/scholarship_utils.php contain sorting algorithms and data structures. The ScholarshipSorter class implements quicksort for organizing scholarships by deadline and amount. All scholarship queries automatically filter out expired scholarships (where deadline < current date) to ensure only active opportunities are displayed to users.
+
+ The sortByDeadline() function uses quicksort to arrange scholarships from earliest to latest deadline. The partitionDeadline() helper function selects a pivot date and partitions the array around it.
+
+ Similarly, sortByAmount() sorts scholarships from highest to lowest monetary value using the partitionAmount() helper function.
+
+ The TreeNode class represents nodes in a hierarchical structure, with each node containing a value and an array of children. The ScholarshipTree class organizes scholarships by education level, field of study, and scholarship type.
+
+ The addScholarship() method places scholarships in the appropriate location within the tree structure, creating new nodes for categories as needed.
+
+ The getByLevelAndField() method retrieves scholarships filtered by education level and optionally by field. The getLevels() and getFieldsByLevel() methods provide access to the available categories.
+
+ The API layer in includes/api.php handles HTTP requests from the front-end. It processes actions like get_all, search, sort_deadline, sort_amount, and bookmark operations, returning JSON responses. All API endpoints automatically filter out expired scholarships using deadline validation to ensure users only see active opportunities.
+
+ Database configuration in includes/config.php establishes the connection to the MySQL database using mysqli. The setup_db.php file contains SQL statements to create the necessary tables for users, scholarships, and bookmarks.
+
+
+FRONT-END CODE EXPLANATION
+
+
+ The front-end code runs in the user's browser and handles the user interface. The CSS in style.css defines the visual appearance and layout of all page elements, including special styling for admin controls.
+
+ The JavaScript in script.js manages user interactions and dynamic content updates. The setupEventListeners() function attaches event handlers to navigation buttons, search inputs, and filter dropdowns when the page loads.
+
+ Navigation between page sections is handled by switchSection(), which updates button states and content visibility. It also controls the display of search filters based on the current section.
+
+ Scholarship data is loaded via loadScholarships(), which makes an AJAX request to the API and stores the response. loadFilters() populates the education level and field dropdowns with available options.
+
+ The displayScholarships() function renders scholarship arrays as HTML cards using createScholarshipCard(). Each card displays title, provider, education level, field, amount, deadline, and action buttons.
+
+ User interactions include filterScholarships() which sends search criteria to the API and updates the display, and sortByDeadline()/sortByAmount() which request sorted data from the server.
+
+ The bookmark system uses toggleBookmark() to add or remove scholarships from saved lists, with addBookmark() and removeBookmark() handling the API calls. checkIfBookmarked() updates button states. The updateMainGridBookmarkStatus() function ensures bookmark button states remain synchronized between modal popups and the main scholarship grid.
+
+ Modal functionality includes showDetails() which populates and displays scholarship information in a popup, and closeDetailModal() which hides the modal.
+
+ Security is maintained through escapeHtml() which sanitizes text content to prevent XSS attacks.
+
+ The admin access system provides restricted administrative functionality. An admin button appears in the navigation bar only for users with ID '1' (administrator), providing direct access to the admin dashboard without additional authentication steps. The button features distinctive orange gradient styling to indicate administrative privileges.
+
+ Admin interface functions in admin.php include switchTab() for navigating admin sections, editScholarship() for populating edit forms, and closeModal() for dismissing popups.
+
+SYSTEM FEATURES OVERVIEW
+
+The Scholarship Finder application provides a comprehensive platform for students to discover and manage scholarship opportunities. Key features include:
+
+- User authentication and registration system
+- Dynamic scholarship search and filtering by education level, field, and deadline
+- Bookmarking system for saving favorite scholarships
+- Real-time sorting by deadline or amount
+- Responsive design for mobile and desktop use
+- Admin dashboard for scholarship management (restricted to user ID 1)
+- Automatic filtering of expired scholarships
+- Secure API endpoints with JSON responses
+- XSS protection and input sanitization
+- Session-based authentication with secure logout
+
+The system automatically hides scholarships that have passed their deadline, ensuring users only see relevant opportunities. The admin interface provides full CRUD operations for scholarship management, while the user interface focuses on discovery and personalization through bookmarks.

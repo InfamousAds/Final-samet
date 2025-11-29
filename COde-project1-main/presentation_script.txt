@@ -1,0 +1,53 @@
+PRESENTATION SCRIPT: Scholarship Finder Code Explanation
+==================================================
+
+**1. config/config.php**
+This is the main configuration file that centralizes all application settings. It defines database credentials, application constants like APP_NAME and APP_VERSION, security settings such as SESSION_LIFETIME and PASSWORD_MIN_LENGTH, file upload limits, email configuration placeholders, API rate limits, and development settings. It also includes the database and security configuration files, establishing the foundation for the entire application.
+
+**2. config/database.php**
+This file provides database abstraction and connection management. It implements a singleton Database class that handles MySQL connections with proper error handling and UTF-8 charset support. The class includes methods for executing prepared statements (query, select, insert, update, delete) to prevent SQL injection, making database operations safe and consistent throughout the application.
+
+**3. config/security.php**
+This file contains security-related functions and session management. It initializes secure sessions with proper cookie settings, implements CSRF token generation and validation, provides input sanitization functions, includes password validation with complexity requirements, and features a rate limiting system to prevent brute force attacks. It also includes prepared statement helpers for additional SQL injection protection.
+
+**4. src/services/AuthService.php**
+This service class handles all user authentication operations. The registerUser method validates input, checks for existing users, hashes passwords with bcrypt, and creates new accounts. The loginUser method implements rate limiting, validates credentials, and manages session creation. Additional methods include isLoggedIn for session verification, getCurrentUserId for retrieving user information, logoutUser for session destruction, and isAdmin for role checking.
+
+**5. src/services/ScholarshipService.php**
+This service manages all scholarship-related business logic. It provides methods for retrieving scholarships with various sorting options, searching and filtering by multiple criteria, and performing CRUD operations (create, read, update, delete). The service also includes statistics generation and filter option retrieval, serving as the main interface between the application logic and database operations for scholarship data.
+
+**6. src/models/ScholarshipTree.php**
+This file contains the TreeNode and ScholarshipTree classes for hierarchical data organization. TreeNode represents individual nodes with values and child references, while ScholarshipTree organizes scholarships by education level, field of study, and scholarship type. The addScholarship method places scholarships in the appropriate tree location, and retrieval methods allow filtering by level and field combinations.
+
+**7. src/utils/ScholarshipSorter.php**
+This utility class implements the quicksort algorithm for efficient scholarship sorting. It provides sortByDeadline for organizing scholarships from earliest to latest deadline and sortByAmount for sorting from highest to lowest monetary value. The class includes helper methods for partitioning arrays and swapping elements, ensuring fast and reliable sorting operations.
+
+**8. src/controllers/ApiController.php**
+This controller handles all AJAX API requests from the front-end. It routes requests based on action parameters to appropriate handler methods, including scholarship retrieval, searching, sorting, bookmark management, and filter options. The controller validates authentication where required, processes requests, and returns JSON responses with consistent success/error formatting.
+
+**9. includes/auth.php**
+This legacy file contains procedural authentication functions that were part of the original implementation. It includes registerUser, loginUser, isLoggedIn, getCurrentUserId, and logoutUser functions that perform similar operations to the AuthService class but in a functional programming style rather than object-oriented approach.
+
+**10. includes/scholarship_utils.php**
+This legacy utility file contains the original scholarship sorting and tree organization functions. It includes the ScholarshipSorter and ScholarshipTree classes that implement quicksort algorithms and hierarchical data structures, providing the same functionality as the newer organized classes but in a more procedural structure.
+
+**11. index.php**
+This is the main application entry point and home page. It initializes the authentication and scholarship services, retrieves data for display, and renders the HTML structure. The page includes navigation, statistics display, search and filter controls, content sections for scholarships and bookmarks, and the scholarship detail modal, serving as the primary user interface.
+
+**12. admin.php**
+This file provides the administrative interface for managing scholarships. It includes authentication checks, form handling for adding and editing scholarships, table display of existing scholarships with action buttons, and JavaScript functions for modal interactions and tab switching. The admin interface allows authorized users to perform full CRUD operations on scholarship data.
+
+**13. public/js/script.js**
+This JavaScript file handles all client-side user interactions. It manages navigation between page sections, implements search and filtering functionality with AJAX calls, handles scholarship sorting and display, manages the bookmark system, controls modal dialogs for scholarship details, and provides form validation and user feedback through dynamic updates.
+
+**14. public/css/style.css**
+This stylesheet defines the visual appearance and layout of the application. It includes responsive design rules, component styling for cards and forms, navigation and modal designs, color schemes, typography, spacing, and interactive elements like buttons and hover effects, creating a professional and user-friendly interface.
+
+**15. docs/README.md**
+This documentation file provides a comprehensive project overview. It includes installation instructions, configuration guidance, API endpoint summaries, security feature explanations, development guidelines covering code organization and best practices, and contribution guidelines for maintaining code quality and consistency.
+
+**16. docs/API.md**
+This file documents all API endpoints with detailed specifications. It includes request methods, parameters, response formats, authentication requirements, error handling, data types, and status codes for each endpoint, providing developers with complete information for integrating with the application's backend services.
+
+**17. code_categorization.txt**
+This reference document categorizes all code files by their roles in the application architecture. It clearly separates back-end server-side files from front-end client-side files, explains the purpose of each category, and lists specific files with brief descriptions of their functionality, helping developers understand the overall system organization.
